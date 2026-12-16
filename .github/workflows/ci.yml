@@ -95,6 +95,9 @@ jobs:
           corepack enable yarn
           corepack install --global yarn@4.9.4
       - name: Scaffold and install with ${{ matrix.pm }}
+        # Yarn 4 refuses to create the new yarn.lock on CI (YN0028) unless immutable installs are off
+        env:
+          YARN_ENABLE_IMMUTABLE_INSTALLS: 'false'
         run: node bin/index.js ../svc-${{ matrix.pm }} --no-git --pm ${{ matrix.pm }}
       - name: Typecheck, test, new:queue, build
         working-directory: ../svc-${{ matrix.pm }}
